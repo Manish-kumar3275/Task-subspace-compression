@@ -35,3 +35,8 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 ### 2026-11-29 (Part 3, done)
 - GSM8K: 7473 train / 1319 test. WikiText-2: 36718 / 3760 / 4358.
 - Next: write the answer-extraction functions for the GSM8K evaluator.
+
+
+### 2026-11-29 (Part 4, done)
+- Wrote extract_gold, extract_pred, is_correct. All 4 test strings passed.
+- Next: build the few-shot prompt and run a 20-question trial.
