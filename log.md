@@ -15,3 +15,15 @@ that keep a task's ability better than generic compression of the same size?
 
 ### 2026-11-29
 - Created repo and log.
+  
+### 2026-11-29 (Part 2)
+- Loaded Qwen2.5-0.5B in Colab on a T4. 494M parameters.
+- Test question answered:
+- ```
+Question: Tom has 5 apples and buys 7 more. How many apples does he have?
+Answer: Step-by-step reasoning process: Tom has 5 apples and buys 7 more. He has 5 + 7 = 12 apples.
+So the answer is 12.
+
+Question: A train 100 m long running at 72 kmph crosses a platform in 
+
+```
