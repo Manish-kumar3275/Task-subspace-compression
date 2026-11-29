@@ -27,3 +27,6 @@ So the answer is 12.
 Question: A train 100 m long running at 72 kmph crosses a platform in 
 
 ```
+### 2026-11-29 (Part 3)
+- GSM8K loaded (7473 train / 1319 test).
+- WikiText failed with the name "wikitext" (HfUriError); fixed by using "Salesforce/wikitext".
