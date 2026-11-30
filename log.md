@@ -58,3 +58,31 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 ### 2026-11-29 (Part 6)
 - Batched evaluator (bs=16) on 100 test questions: 35/100 correct, 72s total (~16 min estimated for 1319).
 - 3 outputs without "answer is": inspecting before full run.
+
+### 2026-11-29 (Part 6, done)
+- 100-question trial: 35/100, 3 without marker (2 loops, 1 wording difference). All 3 were wrong answers regardless of extraction.
+- Metrics to report for every model: accuracy, no-marker count, hit-limit count.
+- Next: full baseline run, saved to Google Drive.
+
+### 2026-11-29 (Part 7, baseline done)
+- Qwen2.5-0.5B, 4-shot GSM8K, full test set: 480/1319 = 36.4% (95% CI about +/-2.6pp).
+- 52 outputs without "answer is", 41 hit token limit. Runtime ~17.5 min.
+- Saved: Drive/task_subspace/baseline_qwen05b.json
+- Protocol FIXED: 4-shot prompt (train examples 0-3), bs=16, max_new_tokens=400, stop strings, greedy decoding. Do not change.
+- Next: perplexity baselines (math text, WikiText).
+
+### 2026-11-29 (Part 8, Step 2 complete)
+- Baseline perplexity (512-token chunks, test splits): math 4.72, WikiText 16.89.
+- BASELINES (Qwen2.5-0.5B): GSM8K 36.4% | no-marker 52 | hit-limit 41 | ppl math 4.72 | ppl wiki 16.89
+- Next: Step 3, subspace overlap (does math use different directions than general text?).
+
+
+### 2026-11-29 (idea)
+- Qwen was heavily trained on math, so overlap may be high for that reason. Repeat Step 3 on other models: Pythia, SmolLM2, GPT-2, and Qwen2.5-Math-1.5B vs Qwen2.5-1.5B (base vs math-trained pair).
+- Check each model's license/access before use.
+
+### 2026-11-30 (Part 10)
+- Covariances for math_A, math_B, wiki_A, wiki_B collected (first token skipped, mean-centered), saved to Drive: subspaces_qwen05b.pt
+- Dims for 90% variance (math_A): L0 255, L6 166, L12 215, L18 379, L24 414 (of 896). Top-1 share up to 0.44 at L6 (likely a dominant shared direction).
+- Next: overlap between math and wiki subspaces with controls.
+
