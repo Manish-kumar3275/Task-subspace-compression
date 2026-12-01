@@ -111,3 +111,16 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 ### 2026-11-30 (SliceGPT relation)
 - Our Part 13 = SliceGPT-style PCA projection, but simulated (no parameters removed) and domain-conditioned. Generic basis (mixed) comes in Part 14.
 - Novelty = domain-conditioned calibration; SliceGPT uses generic calibration. Need to read its method (RMSNorm conversion, skip-connection matrices) before real slicing.
+
+
+### 2026-11-30 (Part 14, sweep)
+- Math ppl on math (full model 4.94): math basis vs mixed basis: k=128 225 vs 105 | 256 25.1 vs 31.3 | 384 10.7 vs 12.5 | 512 6.9 vs 7.4 | 640 5.68 vs 5.77 | 768 5.27 vs 5.25. Wiki basis much worse on math (e.g. 145 at k=256).
+- Math basis beats mixed modestly at k=256-512 (~6-20%), ties at k>=640, loses at k=128 (unexplained).
+- Math basis hurts wiki: 33.5 at k=768 vs 16.84 full (mixed: 21.4).
+- Caveats: mixed had 43 math chunks vs 128 for math basis (unequal data), one model/seed, perplexity not accuracy. Hook's first-token exemption will break generation; fix before GSM8K accuracy test.
+- Next: Part 15 fair control (generic basis with equal math data).
+
+### 2026-11-30 (Part 15, fair control)
+- Generic basis with equal math data (mixed_big: 128 math + 128 wiki + 128 stories) vs math basis, math ppl: k=256 25.14 vs 29.36 | 384 10.74 vs 11.86 | 512 6.90 vs 7.18 | 640 5.68 vs 5.76.
+- About 1/3 of the earlier edge was extra math data; the rest (domain focus) is real but small (~20-25 dims of 896, by rough interpolation).
+- Not yet shown: significance (eval was 64 chunks, one calibration sample), accuracy (GSM8K), and larger models.
