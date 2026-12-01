@@ -101,3 +101,13 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Math ppl: math basis 25, wiki basis 145, random 4662. Wiki ppl: math basis 1853, wiki basis 134, random 86271.
 - Math basis keeps math much better than wiki basis, but breaks general text (specialization). All bases still hurt a lot at k=256.
 - Caveat: wiki is a broader domain, so not a fair "general" baseline. Next: sweep k, add a mixed-domain basis.
+
+### 2026-11-30 (plan, later experiments)
+- Claim A: math-wiki overlap gap (relative to same-domain ceiling) grows with model size. Test: Qwen2.5 0.5B -> 1.5B -> larger. Use k as fraction of d_model; chance = k/d.
+- Claim B: a training-free math child of model M at size S beats natively trained models of size >= S on GSM8K. Comparison models to be chosen BEFORE running, including strong ones.
+- Status: only 0.5B done. At k=256, child perplexity is ~5x baseline on math. Claim B unsupported so far.
+- Also: repeat on other model families (Pythia, SmolLM2, GPT-2, Qwen2.5-Math vs base).
+
+### 2026-11-30 (SliceGPT relation)
+- Our Part 13 = SliceGPT-style PCA projection, but simulated (no parameters removed) and domain-conditioned. Generic basis (mixed) comes in Part 14.
+- Novelty = domain-conditioned calibration; SliceGPT uses generic calibration. Need to read its method (RMSNorm conversion, skip-connection matrices) before real slicing.
