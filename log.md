@@ -95,3 +95,9 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - TinyStories control: story-wiki overlap (0.40 at k=16, L12) ~ math-wiki (0.365); story-math lowest (0.27). Overlap gap is generic across domains, not math-specific.
 - Reframe: "domain-conditioned subspaces exist" (supported); "math has special subspace" (not shown by overlap alone).
 - Next: functional test - project to math vs wiki vs random subspace, check perplexity.
+
+### 2026-11-30 (Part 13, functional test)
+- Projected residual stream (layers 1-23, first token untouched) to k=256 of 896. Sanity k=896 matches baseline (4.95/16.83 vs 4.94/16.84).
+- Math ppl: math basis 25, wiki basis 145, random 4662. Wiki ppl: math basis 1853, wiki basis 134, random 86271.
+- Math basis keeps math much better than wiki basis, but breaks general text (specialization). All bases still hurt a lot at k=256.
+- Caveat: wiki is a broader domain, so not a fair "general" baseline. Next: sweep k, add a mixed-domain basis.
