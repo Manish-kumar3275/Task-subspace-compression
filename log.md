@@ -136,3 +136,8 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Math basis stable across samples; generic basis varies more (gap size partly depends on generic baseline quality). "Generic" = one mixture (1/3 each math, wiki, stories); try other mixtures.
 - Still perplexity only, one model. Limitation to disclose: first-token exemption in the simulation; real slicing cannot exempt a token. Test without exemption later.
 - Next: GSM8K accuracy under projection (need generation-safe hook).
+
+### 2026-11-30 (Part 18, generation-safe hook)
+- Hook exempts only first real token of each prompt, prompt pass only; all generated tokens projected.
+- Sanity: k=896 gives 14/16 identical outputs to baseline, 3/16 correct in both. k=128 gives broken output (hook is active in generation).
+- Next: GSM8K accuracy at k=640 for math basis vs generic basis (mixed_big), pilot then full.
