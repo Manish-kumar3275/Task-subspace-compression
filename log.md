@@ -90,3 +90,8 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Overlap (Qwen2.5-0.5B): math-math 0.93-0.99, wiki-wiki 0.74-0.94 (ceilings); math-wiki ~0.35-0.5 (k=16,64), ~0.5-0.74 (k=256); chance 0.02/0.07/0.29. Both math-wiki replicates agree.
 - Lowest overlap in late layers (17-23); k=1 overlap = 1.0 at L6, L12 (shared dominant direction).
 - Caveat: math differs from wiki in format/vocabulary too. Need a third-domain control, then the functional test (project to math subspace, check GSM8K/perplexity).
+
+### 2026-11-30 (Part 12, control domain)
+- TinyStories control: story-wiki overlap (0.40 at k=16, L12) ~ math-wiki (0.365); story-math lowest (0.27). Overlap gap is generic across domains, not math-specific.
+- Reframe: "domain-conditioned subspaces exist" (supported); "math has special subspace" (not shown by overlap alone).
+- Next: functional test - project to math vs wiki vs random subspace, check perplexity.
