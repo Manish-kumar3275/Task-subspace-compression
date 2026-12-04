@@ -156,3 +156,23 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Hit limit: math 59, generic 39, unmodified 41. Math child loops more (4.5% vs 3.0%).
 - Perplexity gap at k=640 only 2.5% but accuracy gap large (hypothesis: errors compound in multi-step reasoning, untested).
 - Open: other k, real slicing (no first-token exemption), SliceGPT baseline, other models, out-of-distribution math data.
+
+
+### 2026-11-30 (Part 21, accuracy at k=768 and 512)
+- GSM8K full test. k=768: math 398 (30.2%) vs generic 342 (25.9%), paired 154/98 p=0.001. k=512: math 193 (14.6%) vs generic 62 (4.7%), paired 162/31 p<0.001. (k=640: 301 vs 210; unmodified 480.)
+- Gap grows as k shrinks: 4.3 / 6.9 / 9.9 pp. Fraction of full accuracy kept (math/generic): 83/71, 63/44, 40/13 %.
+- ANOMALY: hit-limit counts at k=768 are 1126 (math) and 737 (generic) vs 59 at k=640 and 41 unmodified; no-marker counts low (36, 48). Guess: model answers then fails to stop (stop strings not matched). Unverified. Checking raw outputs.
+- Still simulated (no weights removed, first token exempt); one model; in-distribution.
+
+### 2026-12-05 (k=768 anomaly resolved)
+- Hit-limit at k=768 (1126/737) was post-answer junk ("You are an expert...", "You are to find..."), not loops. Stop string "You are an AI" did not match these variants. First "answer is" is before the junk, so accuracy is unaffected.
+- Failure metric from now on: no-marker count (not hit-limit).
+- New runs: add "\nYou are" to stop_strings. Old results not rerun (greedy text identical up to the stop).
+- Main figure made (accuracy vs k, 3 points + unmodified). TODO: error bars (+/-2.6pp), label k=896 as unmodified, maybe k=384.
+
+
+### 2026-12-05 (SliceGPT read)
+- Computational invariance: orthogonal Q inserted in the residual stream; RMSNorm(XQ)Q^T = RMSNorm(X) (Eq 2), so Q can be absorbed into W_embd, W_in, W_out, W_head (Eq 3-7). PCA choice of Q lets us delete low-variance rows/columns.
+- Per-block Q needs skip-connection matrices Q_{l-1}^T Q_l (also sliced).
+- Our simulation differs: centered vs uncentered stats, first token exempt vs included, per-layer PCA on original net. Paper notes small (<=13B) models prune worse than dense small models.
+- Next: Part 22 (faithful simulation: uncentered, first token included, no mean), then real slicing.
