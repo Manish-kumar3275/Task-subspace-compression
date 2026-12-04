@@ -141,3 +141,10 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Hook exempts only first real token of each prompt, prompt pass only; all generated tokens projected.
 - Sanity: k=896 gives 14/16 identical outputs to baseline, 3/16 correct in both. k=128 gives broken output (hook is active in generation).
 - Next: GSM8K accuracy at k=640 for math basis vs generic basis (mixed_big), pilot then full.
+
+
+### 2026-11-30 (Part 19, accuracy pilot)
+- GSM8K first 160 questions, k=640: math basis 35/160 (21.9%), generic mixed_big 23/160 (14.4%). Paired: 18 vs 6 discordant, p=0.023. Diff ~7.5pp (rough 95% CI 1.5-13.5).
+- No-marker/hit-limit: 7/7 (math) and 5/5 (generic). Runtime 144s / 125s per 160 (~20 min per full run).
+- Pilot only; one k; perplexity gap there was only 2.5%, accuracy gap larger.
+- Next: full 1319 for both at k=640; baseline on same questions; then k=768 and 512.
