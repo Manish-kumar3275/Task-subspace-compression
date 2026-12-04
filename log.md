@@ -148,3 +148,11 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - No-marker/hit-limit: 7/7 (math) and 5/5 (generic). Runtime 144s / 125s per 160 (~20 min per full run).
 - Pilot only; one k; perplexity gap there was only 2.5%, accuracy gap larger.
 - Next: full 1319 for both at k=640; baseline on same questions; then k=768 and 512.
+
+
+### 2026-11-30 (Part 20, full accuracy runs, k=640)
+- GSM8K full test: math basis 301/1319 (22.8%), generic mixed_big 210/1319 (15.9%), unmodified 480/1319 (36.4%).
+- Paired: 163 vs 72 discordant, p<0.001; diff 6.9pp (95% CI ~4.7-9.2). Pilot (7.5pp) replicated.
+- Hit limit: math 59, generic 39, unmodified 41. Math child loops more (4.5% vs 3.0%).
+- Perplexity gap at k=640 only 2.5% but accuracy gap large (hypothesis: errors compound in multi-step reasoning, untested).
+- Open: other k, real slicing (no first-token exemption), SliceGPT baseline, other models, out-of-distribution math data.
