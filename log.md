@@ -176,3 +176,29 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Per-block Q needs skip-connection matrices Q_{l-1}^T Q_l (also sliced).
 - Our simulation differs: centered vs uncentered stats, first token exempt vs included, per-layer PCA on original net. Paper notes small (<=13B) models prune worse than dense small models.
 - Next: Part 22 (faithful simulation: uncentered, first token included, no mean), then real slicing.
+
+
+### 2026-12-05 (Part 22, faithful simulation)
+- Uncentered second moment, first token included, no mean, no exemption. Math ppl (full model 4.72): k=768 math 4.98 / generic 5.02 | k=640 5.39 / 5.59 | k=512 6.67 / 7.13.
+- Old gaps (nats): 0.026 (k=640), 0.060 (k=512). New: 0.036, 0.067. Math basis still better at every k; gap did not shrink. No error bars on old-vs-new difference.
+- Still not projected: embedding output, last block. Accuracy not re-measured with this hook. Still no real weight removal.
+
+### 2026-12-05 (Part 23 prep)
+- Algebra checked in numpy float64 on a toy Qwen-like model: fold diff 7e-15, fold+rotate 4e-14; control (final norm scale not folded) 4.6. 
+- Rules (HF layout [out,in]): fold norm scale into columns of q,k,v / gate,up / lm_head (untie head first). Rotate: embed, q,k,v,gate,up,head -> W @ Q ; o,down -> Q^T @ W; biases unchanged.
+- Next: run the staged test on the real Qwen2.5-0.5B (fp32), then choose Q from PCA per layer, add skip-connection matrices, and slice.
+
+### 2026-12-05 (Part 23, invariance verified on Qwen2.5-0.5B, fp32)
+- After folding norm scales: max logit diff 2.8e-4, mean 1.0e-5, argmax agree 1.0000, ppl 5.5649 = ref.
+- After random rotation: max 1.6e-3, mean 1.7e-5, argmax agree 1.0000, ppl 5.5649 = ref. (logit std 3.36)
+- Conclusion: fold/rotate code is correct. Next: own forward pass from a weight dict (needed for per-block Q + skip matrices), then PCA + slicing.
+
+### 2026-12-05 (Part 24, own forward pass verified)
+- Own forward over weight dict (RMSNorm, GQA, RoPE theta=1e6, gated MLP, optional skip matrices Sa/Sm) vs HF fp32: max diff 2.97e-4, mean 1.1e-5, argmax agree 1.0000, ppl 5.5649 = ref.
+- Config: nh=14, nkv=2, hd=64, eps=1e-6.
+- Next: Part 25 = a different random Q at each of 49 residual-stream frames, with skip matrices, at full width.
+
+### 2026-12-05 (Part 25, folded test)
+- OOM cause: stale 4-chunk logits (2 x 1.16 GiB) + failed-cell variables kept alive by Jupyter + two fp32 model copies. Fixed by deleting and sys.last_* reset; now 4.68 GiB in use.
+- Folded own-forward vs ref (2 chunks): max diff 2.66e-4, mean 9.8e-6, argmax 1.0000, ppl 7.1589 = ref.
+- Next: 49-frame random rotation with skip matrices (rotate_dict).
