@@ -202,3 +202,32 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - OOM cause: stale 4-chunk logits (2 x 1.16 GiB) + failed-cell variables kept alive by Jupyter + two fp32 model copies. Fixed by deleting and sys.last_* reset; now 4.68 GiB in use.
 - Folded own-forward vs ref (2 chunks): max diff 2.66e-4, mean 9.8e-6, argmax 1.0000, ppl 7.1589 = ref.
 - Next: 49-frame random rotation with skip matrices (rotate_dict).
+
+
+### 2026-12-05 (Part 25 restart)
+- Errors were cell-order issues: m_ref deleted by design after saving ref logits; my old cleanup list also deleted `ref`.
+- Replaced with 3 self-contained cells (setup / functions / test) that also work after a runtime restart. Rerun Cell 1 before rerunning Cell 3.
+
+### 2026-12-05 (Part 25 done, Kaggle)
+- ref ppl 7.1589 (2 chunks). Folded own forward: max 2.72e-4, mean 9.8e-6. 49 random frames + skip matrices: max 2.85e-3, mean 2.3e-5, argmax 1.0000, ppl 7.1589 = ref.
+- Frame layout verified: 49 frames (embedding out, after each attention, after each MLP); layer reads W@Q_a, writes Q_b^T@W, skip S=Q_a^T Q_b.
+- Next: Part 26 = PCA frames computed sequentially + slicing to k columns + RMSNorm dividing by original width. Compare math vs generic calibration.
+
+### 2026-12-05 (Part 26 prep)
+- Sequential slicing algorithm verified in numpy toy: k=D diff 8e-14, shapes correct.
+- Implementation choices: PCA on RMS-normalized signal (paper Eq. 8, flag normalize); RMSNorm divides by original width D (from memory of official code, unverified); all 49 frames incl. embedding and last block sliced; first token included.
+- Param arithmetic (unverified until printed): tied original 494M; sliced k=640 ~470M (embedding+head can't be tied after slicing) -> only ~5% smaller than original, ~25% smaller than untied dense.
+- Reference (Part 22 simulation, k=640): math 5.39, generic 5.59, dense 4.72.
+
+
+### 2026-12-05 (Part 26, first real slicing, k=640, Qwen2.5-0.5B)
+- Math ppl (414 test chunks): math basis (128 calib chunks) 5.971; generic basis (384 chunks) 5.596. Simulation said 5.39 / 5.59, dense ~4.72. Real slicing REVERSED the ordering; generic matches simulation, math basis moved +0.6.
+- Variance kept: math mean 0.994 min 0.986; generic mean 0.993 min 0.961. Params: sliced 470M vs 494M tied original (-5%), vs 630M untied (-25%).
+- Confound: calibration size differs (128 vs 384 chunks). Next: 2x2 control (math 384, generic 128). Cell 5 sanity (k=896 ppl 7.1589; dense ppl ~4.72) output not yet seen.
+- Confidence that advantage survives real slicing: lowered from ~60% to ~40% (subjective).
+
+### 2026-12-05 (Part 26 sanity checks passed)
+- k=896 with PCA frames: ppl 7.1589 = ref, argmax 1.0000, max diff 3.9e-3, mean 3.3e-5. Slicing pipeline reproduces dense model at full width.
+- Dense own-forward (fp32), 414 math test chunks: ppl 4.713 (use this as the baseline from now on).
+- k=640 vs dense: math calib (128) +26.7%, generic calib (384) +18.7%.
+- Next: Cell 7 size control (math 384, generic 128).
