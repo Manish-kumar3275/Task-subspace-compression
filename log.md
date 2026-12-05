@@ -231,3 +231,9 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Dense own-forward (fp32), 414 math test chunks: ppl 4.713 (use this as the baseline from now on).
 - k=640 vs dense: math calib (128) +26.7%, generic calib (384) +18.7%.
 - Next: Cell 7 size control (math 384, generic 128).
+
+
+### 2026-12-05 (decision: second model)
+- Picking TinyLlama/TinyLlama_v1.1 (Apache-2.0, Llama-2 architecture, SlimPajama; has a Math&Code sibling). GSM8K accuracy unusable -> perplexity only. Kaggle "T4 x2" = two 15GB GPUs; keep code under ~12GB.
+- Pre-registered: equal calibration sizes, both simulation and real slicing, k ~ 87.5/75/62.5% of width, paired loss gaps with 95% CI; success = math basis beats equal-size generic with gap > CI at >=2 sizes in real slicing; report everything, keep Qwen results.
+- Waiting for user's own explanation of why simulation did not carry over to real slicing.
