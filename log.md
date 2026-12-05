@@ -237,3 +237,25 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Picking TinyLlama/TinyLlama_v1.1 (Apache-2.0, Llama-2 architecture, SlimPajama; has a Math&Code sibling). GSM8K accuracy unusable -> perplexity only. Kaggle "T4 x2" = two 15GB GPUs; keep code under ~12GB.
 - Pre-registered: equal calibration sizes, both simulation and real slicing, k ~ 87.5/75/62.5% of width, paired loss gaps with 95% CI; success = math basis beats equal-size generic with gap > CI at >=2 sizes in real slicing; report everything, keep Qwen results.
 - Waiting for user's own explanation of why simulation did not carry over to real slicing.
+
+
+### 2026-12-05 (user's hypothesis)
+- Hypothesis: math-calibrated slice loses general language (can't read the question), generic slice keeps a thin version of everything; a bigger model keeps enough language after slicing.
+- Existing evidence: simulation k=768 wiki ppl math basis 33.5 vs generic 21.4 (dense 16.84). Not yet measured in real slicing.
+- Rival explanation: calibration noise (math basis improved 5.971 -> 5.649 going 128 -> 384 chunks).
+- Test: Cell 9 splits GSM8K test loss into question vs answer tokens + wikitext ppl, math384 vs generic384, k=640, Qwen-0.5B.
+- Size test plan: Qwen2.5-1.5B vs 0.5B (one variable), scale calibration chunks with width. TinyLlama separately tests the "math-heavy training" confound.
+
+### 2026-12-05 (calibration mix sweep, Qwen-0.5B, k=640, 384 chunks)
+- Question ppl / answer ppl / wiki ppl by math fraction: 1.0: 16.05/2.784/188.9 | 0.67: 14.86/2.860/58.9 | 0.33: 13.40/3.068/46.7 | 0.10: 14.00/3.934/42.1 | 0.0: 22.22/12.36/39.7 (dense 12.41/2.445/17.07).
+- Overall math-text ppl (my arithmetic): 5.65, 5.57, 5.57, 6.57, 15.7. Best mixes 0.33-0.67; gain over pure math ~1.4%.
+- 0.0 mix reads questions worst: domain language (numbers, units) is needed, not just general language. One-chunk composition change moved question ppl ~0.9% (rough calibration noise).
+- Caveats: exploratory (mix chosen on test), CIs cover eval sampling only, template confound, perplexity only.
+- User's size hypothesis, precise form: pure-math question-reading penalty vs 0.33 mix (+0.18 nats at 0.5B) shrinks at larger width. Test: Qwen2.5-1.5B, k ~ 71% of width, calibration scaled with width (~650 chunks/mix).
+- Need GPU memory info to write a lean loader for 1.5B.
+
+### 2026-12-05 (Qwen2.5-1.5B plan)
+- Kaggle GPUs: 2 x Tesla T4, 14.6 GiB each (not one 30 GB). Design: dense weights + sliced result on CPU, one layer on GPU at a time; evaluation moves one model to GPU at a time.
+- Model: Qwen2.5-1.5B (config from memory: width 1536, 28 layers, 12 heads, 2 kv heads; verify in Cell 3 output).
+- Pre-registered size test: question-token gap (pure-math minus 0.33 mix) at k=1096 (71% of width), 640 calibration chunks. 0.5B reference +0.180 +/- 0.020. Supported if 1.5B interval entirely < 0.16; no change if it overlaps 0.16-0.20; against if above. Also report answer-token advantage (0.5B: -0.097).
+- Next: run Cells 1-3 (new session), paste config line + two report lines; then main experiment.
