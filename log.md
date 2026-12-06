@@ -274,3 +274,11 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Params: sliced 1335M vs dense untied 1777M (-24.9%), tied original 1544M (-13.5%). Runtime: dense eval 304s, slice 692s, eval 270s per slice.
 - Caveats: one model pair (depth/heads/training differ), one k fraction, perplexity only.
 - Saved: /kaggle/working/exp_qwen15b_k1096.pt (download it).
+
+
+### 2026-12-05 (net gap at 1.5B)
+- NET gap (pure math - 0.33 mix), all GSM8K text, k=1096: -0.0086 +/- 0.0074 nats/token (-0.85% ppl); interval -0.016..-0.001 excludes 0 barely, but covers eval sampling only. 0.5B net was ~+1.5% (worse).
+- Calibration noise (one-chunk composition change moved 0.5B question ppl ~0.9%) is comparable to the effect -> not yet distinguishable.
+- Reframed finding: domain calibration reallocates capacity (answers up, reading/general down); net ~0 at k=71%.
+- Preregistered replication: 3 draws (draw 0 = existing), 640 chunks each, math fractions 1.0 and 0.33. Net edge supported only if negative in all 3 draws; mixed signs = no detectable net effect.
+- Next: accuracy via KV-cache generation on own weights (dense check vs HF first).
