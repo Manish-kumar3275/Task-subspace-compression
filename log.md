@@ -292,3 +292,10 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Confidence: reading penalty shrinks with scale in Qwen2.5 ~85%; across families ~40%; net perplexity edge ~25%.
 - Prediction fixed before accuracy: 0.5B pure-math slice should NOT beat 0.33-mix on GSM8K accuracy; 1.5B pure-math slice should be >= mix.
 - Next: generation code (KV cache) checked against HF on dense model; then accuracy for both slices, >= 2 draws.
+
+
+### 2026-12-06 (accuracy notebook)
+- Built sliced_gsm8k_accuracy.ipynb: own KV-cache generation (shared 4-shot prefix, left-padded questions), run_accuracy with resume, summary with McNemar per draw. Numpy mirror of cache logic matched no-cache reference 5/5; PyTorch run untested until Cell 4.
+- Protocol: first N_Q=660 GSM8K test questions, 4-shot (train 0-3), greedy, max 400 new tokens, stop at first complete "answer is <num>" line (same pattern as scorer). Draws [0,1]; math fractions 1.0 vs 0.33; K=640/TOTAL=384 (0.5B), K=1096/TOTAL=640 (1.5B).
+- Preregistered: 0.5B pure-math must not beat mix (mean diff <= 0); 1.5B pure-math >= mix (mean diff >= 0); |diff| < ~2 pts = no detectable difference.
+- First accuracy numbers from REAL slicing (earlier 22.8 vs 15.9 were simulation).
