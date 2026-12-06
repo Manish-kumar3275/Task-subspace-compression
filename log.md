@@ -282,3 +282,13 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Reframed finding: domain calibration reallocates capacity (answers up, reading/general down); net ~0 at k=71%.
 - Preregistered replication: 3 draws (draw 0 = existing), 640 chunks each, math fractions 1.0 and 0.33. Net edge supported only if negative in all 3 draws; mixed signs = no detectable net effect.
 - Next: accuracy via KV-cache generation on own weights (dense check vs HF first).
+
+
+### 2026-12-05 (0.5B replication, 3 draws, K=640, 384 chunks; draw 0 reproduces earlier +0.1803/-0.0969)
+- Question gap: +0.1803, +0.1366, +0.2135 (mean +0.177, sd 0.039). Answer gap: -0.0969, -0.1175, -0.1249 (mean -0.113, sd 0.015). Net: +0.0150, -0.0149, +0.0118 (mean +0.004, sd 0.016).
+- 1.5B (my arithmetic): question mean +0.033 (sd 0.051), answer mean -0.046 (sd 0.005), net mean -0.014 (sd 0.024).
+- Pattern: answer advantage at both sizes (6/6 draws); reading penalty clear at 0.5B (3/3 positive), small/variable at 1.5B; every 0.5B question-gap draw > every 1.5B draw; net ~0 at both (mixed signs). Both effects shrink with size (question -81%, answer -59% by means).
+- Limits: 2 sizes of one family (depth/heads/training differ), k fraction 71% only, perplexity only, template confound, draw-to-draw sd 2-6x the eval-only intervals.
+- Confidence: reading penalty shrinks with scale in Qwen2.5 ~85%; across families ~40%; net perplexity edge ~25%.
+- Prediction fixed before accuracy: 0.5B pure-math slice should NOT beat 0.33-mix on GSM8K accuracy; 1.5B pure-math slice should be >= mix.
+- Next: generation code (KV cache) checked against HF on dense model; then accuracy for both slices, >= 2 draws.
