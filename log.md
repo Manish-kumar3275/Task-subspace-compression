@@ -259,3 +259,18 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Model: Qwen2.5-1.5B (config from memory: width 1536, 28 layers, 12 heads, 2 kv heads; verify in Cell 3 output).
 - Pre-registered size test: question-token gap (pure-math minus 0.33 mix) at k=1096 (71% of width), 640 calibration chunks. 0.5B reference +0.180 +/- 0.020. Supported if 1.5B interval entirely < 0.16; no change if it overlaps 0.16-0.20; against if above. Also report answer-token advantage (0.5B: -0.097).
 - Next: run Cells 1-3 (new session), paste config line + two report lines; then main experiment.
+
+
+### 2026-12-05 (Qwen2.5-1.5B setup checks passed)
+- Config: width 1536, 28 layers, 12 heads, 2 kv heads, hd 128, theta 1e6, tied. Dense untied 1777M params (tied ~1544M).
+- Dense own forward vs HF: ppl 5.8263 = ref, argmax 1.0000, max diff 4.16e-4. Full-width slicing: ppl 5.8263, argmax 1.0000, max diff 3.32e-3. GPU back to 0.01 GiB.
+- Next: main size experiment (k=1096, 640 chunks, math fraction 1.0 vs 0.33) with preregistered rule.
+
+### 2026-12-05 (Qwen2.5-1.5B size test, k=1096 of 1536, 640 chunks, preregistered)
+- Dense: Q 11.301 | A 2.233 | wiki 12.03. Pure math: 13.192 / 2.391 / 106.11. 0.33 mix: 12.647 / 2.496 / 28.56.
+- Question gap +0.0422 +/- 0.0165 (0.5B: +0.1803). Answer gap -0.0430 +/- 0.0042 (0.5B: -0.0969). VERDICT: supported (interval < 0.16).
+- Both effects shrank: reading penalty -77%, answer advantage -56%; mix improved more on answers (+25.5% -> +11.8% vs dense). Methods converge with size.
+- Net (my arithmetic, no CI yet): 0.5B math slice +1.5% ppl worse, 1.5B -0.9% better (4.77 vs 4.81; dense 4.30).
+- Params: sliced 1335M vs dense untied 1777M (-24.9%), tied original 1544M (-13.5%). Runtime: dense eval 304s, slice 692s, eval 270s per slice.
+- Caveats: one model pair (depth/heads/training differ), one k fraction, perplexity only.
+- Saved: /kaggle/working/exp_qwen15b_k1096.pt (download it).
