@@ -308,3 +308,24 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Prediction (math <10% at k=384, ~70%) held. Strong claim (child beats native smaller models) not supported; no native comparator below 494M in Qwen family.
 - Earlier-session result files were lost (Kaggle). Always download /kaggle/working or Save Version.
 - Next: 1.5B accuracy, DRAWS=[0], MODEL=Qwen2.5-1.5B (preregistered: pure-math >= mix).
+
+
+### 2026-12-06 (Qwen2.5-1.5B real-slicing accuracy, n=660, draw 0)
+- NOTE: summary-table row labelled 640 was k=1096 (71% of width) because 0.5B file names were reused.
+- Dense 68.5% (452/660, no-marker 76). k=1096 (1335M params): math 49.2% (325), mix 31.2% (206), diff +18.0 (only-math 152 / only-mix 33, p<0.001; eval-only 95% ~ +/-3.8). Retention 72% vs 46%. (0.5B at 71%: 52% vs 29%, diff +8.5/+6.7.)
+- Width sweep 1.5B (draw 0): k=512 (33% width, 607M): math 7.6% (50), mix 1.5% (10). k=384 (25%, 453M): math 2.4% (16), mix 1.2% (8), mix no-marker 567/660.
+- Preregistered: 0.5B prediction failed; 1.5B prediction (math >= mix) held. Size hypothesis supported at 71% width (one draw at 1.5B; depth/training also differ).
+- Strong claim not supported: native 0.5B (494M) 36.8% vs sliced 1.5B child 607M 7.6%; at 1335M child 49.2% vs ~62% rough line between native 0.5B and 1.5B.
+- Confidence: math>generic accuracy at 71% width ~95%; retention improves with scale ~75%; child beats native ~5%.
+- TODO: check dense no-marker extraction; download acc_*.json (Kaggle loses them); consider second 1.5B draw, out-of-distribution math set, other model family.
+
+### 2026-12-06 (scorer check, dense 1.5B no-marker outputs)
+- 76/660 dense outputs lack "answer is"; fallback (last number) scored 43 correct. Sampled 6: 5 correct, 1 reasoning error. Trailing junk ("You are an AI assistant...") had no digits in the sample, but may in other cases.
+- Worst-case bound: if all 33 wrong no-marker were actually correct, dense 73.5%, retention math 67% / mix 42% (vs 72/46); math-vs-mix gap moves <= ~1.8 pts.
+- Fix: extract_pred2 truncates at "Question:", "\nYou are", "You are an AI" before fallback; applied uniformly offline to all saved outputs; report old and new numbers. Post-hoc change, disclosed.
+
+### 2026-12-06 (rescore result + OOD plan)
+- Rescore with extract_pred2 (truncate at junk markers): 0 changes across 7 saved files + pilot (4,684 outputs). Scorer unchanged; numbers stand (k=1096: 49.2 vs 31.2, only-math 152 / only-mix 33, p=1.9e-19; dense 68.5%; retention 72%/46%).
+- OOD plan (1.5B, k=1096, draw 0, re-sliced): (a) SVAMP test (ChilleD/SVAMP, MIT; community note on some wrong answers), same template; (b) first 330 GSM8K test questions with Problem:/Solution: wrapper (ending "So the answer is" kept).
+- Preregistered: advantage persists if math-mix >= +5 pts on SVAMP and >= +9 pts on alt wrapper, each with McNemar p<0.01; <+5 on alt = largely template-bound.
+- Second GSM8K calibration draw at 1.5B postponed behind OOD tests.
