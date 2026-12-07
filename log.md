@@ -299,3 +299,12 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Protocol: first N_Q=660 GSM8K test questions, 4-shot (train 0-3), greedy, max 400 new tokens, stop at first complete "answer is <num>" line (same pattern as scorer). Draws [0,1]; math fractions 1.0 vs 0.33; K=640/TOTAL=384 (0.5B), K=1096/TOTAL=640 (1.5B).
 - Preregistered: 0.5B pure-math must not beat mix (mean diff <= 0); 1.5B pure-math >= mix (mean diff >= 0); |diff| < ~2 pts = no detectable difference.
 - First accuracy numbers from REAL slicing (earlier 22.8 vs 15.9 were simulation).
+
+
+### 2026-12-06 (accuracy vs width, Qwen2.5-0.5B, real slicing, draw 0, n=660)
+- k=512 (373M params): math 11.2% (74), mix 4.7% (31), no-marker 40/43. k=384 (277M): math 5.5% (36), mix 1.5% (10), no-marker 35/187 (mix breaks answer format). Dense 36.8% (243), 494M tied.
+- Retention vs dense (math/mix): 640: 52/29%, 512: 30/13%, 384: 15/4%. Ratio math/mix: 1.8x, 2.4x, 3.6x. Diff in points: +8.5, +6.5, +3.9.
+- Kept normalized variance still 0.989 at k=384 yet accuracy collapses: variance is a poor proxy for function.
+- Prediction (math <10% at k=384, ~70%) held. Strong claim (child beats native smaller models) not supported; no native comparator below 494M in Qwen family.
+- Earlier-session result files were lost (Kaggle). Always download /kaggle/working or Save Version.
+- Next: 1.5B accuracy, DRAWS=[0], MODEL=Qwen2.5-1.5B (preregistered: pure-math >= mix).
