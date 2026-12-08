@@ -345,3 +345,11 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Preregistered: monotone rise held; 0.67 > pure+3 failed; 0.0 < 3% held (format breakdown at 0.0: 512/660 no answer line).
 - Same slices' perplexity (earlier sweep): wiki ppl 188.9 / 58.9 / 46.7 / 42.1 / 39.7 (dense 17.07); answer ppl 2.784 / 2.860 / 3.068 / 3.934 / 12.363. 0.67 keeps ~92% of pure-math accuracy with ~3x less Wikipedia damage.
 - Confound: lowering math fraction also lowered math-data amount (384/257/127/38/0 chunks). Next: fixed 384 math chunks + added general text (192/384/768). Predictions: g192 within 3 pts of pure (70%); g768 beats old 0.33 mix by >3 (75%); g768 within 3 of pure (35%).
+
+
+### 2026-12-06 (fixed-math-data sweep, 0.5B, k=640, draw 0, n=660; uploaded files verified)
+- 384 math + {0,192,384,768} general: 19.1% (126), 17.0% (112), 16.1% (106), 11.1% (73); no-marker 16/21/22/19. Earlier 0.67 mix (257 math) 17.6%; 0.33 mix (127 math) 10.6%.
+- Same share, different math amount: 67%: 17.0 vs 17.6; 33%: 11.1 vs 10.6 -> share, not math amount, drives accuracy in this range. Hypothesis (untested): PCA allocates directions by variance, so token share sets weight of math directions.
+- Preregistered: g192 within 3 pts held; g768 > old 0.33 by 3 failed; g768 within 3 of pure no. (1/3.) Final table cell output not seen (m384 files not uploaded); comparisons unpaired (+/- ~4 pts).
+- From uploaded files: 1.5B k=1096 overlap: math&mix 173, only-math 152, only-mix 33; of 452 dense-solved: math 285 (63%), mix 181 (40%); slice solves dense-missed: math 40, mix 25. 1.5B k=512 math vs mix p=9e-8; k=384 p=0.15 (n.s.). 0.5B fraction sweep: all neighbouring pairs significant except 1.0 vs 0.67 (p=0.37).
+- Lost files: 0.5B draw 1 and 0.5B K512/K384 raw outputs (numbers only in logs).
