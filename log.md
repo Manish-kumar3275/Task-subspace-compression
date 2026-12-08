@@ -329,3 +329,12 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - OOD plan (1.5B, k=1096, draw 0, re-sliced): (a) SVAMP test (ChilleD/SVAMP, MIT; community note on some wrong answers), same template; (b) first 330 GSM8K test questions with Problem:/Solution: wrapper (ending "So the answer is" kept).
 - Preregistered: advantage persists if math-mix >= +5 pts on SVAMP and >= +9 pts on alt wrapper, each with McNemar p<0.01; <+5 on alt = largely template-bound.
 - Second GSM8K calibration draw at 1.5B postponed behind OOD tests.
+
+
+### 2026-12-06 (OOD tests, Qwen2.5-1.5B, k=1096, draw 0, re-sliced)
+- SVAMP test (n=300, same template): dense 75.0% (225, no-marker 37), math 52.7% (158), mix 38.7% (116); diff +14.0; only-math 54 / only-mix 12; p=1.7e-7; my 95% interval ~[8.9,19.1]. Retention math 70% / mix 52%.
+- GSM8K first 330 with Problem:/Solution: wrapper: dense 60.9% (201), math 48.5% (160), mix 28.5% (94); diff +20.0; 78/12; p=5.2e-13; interval ~[14.8,25.2]. Retention 80% / 47%.
+- Both preregistered thresholds met (>= +5 SVAMP, >= +9 alt). Advantage not GSM8K-template-only (within limits: same ending phrase and 4 shots; calibration still GSM8K).
+- Flags: re-slice recheck vs saved GSM8K answers did not run (files absent); dense SVAMP has 37 no-marker outputs (retention approximate); one draw.
+- Confidence: math>mix at 71% width ~95%; not template-only ~85%; replicates across draws at 1.5B ~80%; child beats native small ~5%.
+- Not measured: accuracy with no-math (WikiText-only, SliceGPT-style) calibration.
