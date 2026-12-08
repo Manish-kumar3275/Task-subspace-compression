@@ -338,3 +338,10 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Flags: re-slice recheck vs saved GSM8K answers did not run (files absent); dense SVAMP has 37 no-marker outputs (retention approximate); one draw.
 - Confidence: math>mix at 71% width ~95%; not template-only ~85%; replicates across draws at 1.5B ~80%; child beats native small ~5%.
 - Not measured: accuracy with no-math (WikiText-only, SliceGPT-style) calibration.
+
+
+### 2026-12-06 (math-fraction sweep, Qwen2.5-0.5B, k=640, draw 0, n=660, 384 calib chunks)
+- Accuracy by math fraction (math chunks): 1.0 (384) 19.1% (126) | 0.67 (257) 17.6% (116, vs pure 45/55 p=0.37) | 0.33 (127) 10.6% (70, 25/81 p=4.5e-8) | 0.10 (38) 5.0% (33) | 0.0 (0) 2.6% (17); no-marker 16/21/15/7/512. 1.0 and 0.33 reproduced earlier counts exactly (126, 70).
+- Preregistered: monotone rise held; 0.67 > pure+3 failed; 0.0 < 3% held (format breakdown at 0.0: 512/660 no answer line).
+- Same slices' perplexity (earlier sweep): wiki ppl 188.9 / 58.9 / 46.7 / 42.1 / 39.7 (dense 17.07); answer ppl 2.784 / 2.860 / 3.068 / 3.934 / 12.363. 0.67 keeps ~92% of pure-math accuracy with ~3x less Wikipedia damage.
+- Confound: lowering math fraction also lowered math-data amount (384/257/127/38/0 chunks). Next: fixed 384 math chunks + added general text (192/384/768). Predictions: g192 within 3 pts of pure (70%); g768 beats old 0.33 mix by >3 (75%); g768 within 3 of pure (35%).
