@@ -353,3 +353,12 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Preregistered: g192 within 3 pts held; g768 > old 0.33 by 3 failed; g768 within 3 of pure no. (1/3.) Final table cell output not seen (m384 files not uploaded); comparisons unpaired (+/- ~4 pts).
 - From uploaded files: 1.5B k=1096 overlap: math&mix 173, only-math 152, only-mix 33; of 452 dense-solved: math 285 (63%), mix 181 (40%); slice solves dense-missed: math 40, mix 25. 1.5B k=512 math vs mix p=9e-8; k=384 p=0.15 (n.s.). 0.5B fraction sweep: all neighbouring pairs significant except 1.0 vs 0.67 (p=0.37).
 - Lost files: 0.5B draw 1 and 0.5B K512/K384 raw outputs (numbers only in logs).
+
+
+### 2026-12-06 (second calibration draw, Qwen2.5-1.5B, k=1096, n=660)
+- Dense 68.5% (452). Draw 0 reproduced exactly: math 49.2% (325), mix 31.2% (206). Draw 1: math 44.8% (296), mix 29.7% (196). Diff +18.0 / +15.2 (mean +16.6). Retention math 72% / 65%, mix 46% / 43%. Total run 8298 s.
+- Draw 1 paired counts unavailable (files not uploaded); unpaired interval ~ +/-5 pts excludes 0. Math slice varies 4.4 pts between draws, mix 1.5.
+- Size effect holds in both draws: 1.5B retention > 0.5B retention for both slice types (0.5B math 52/52, mix 29/34; 1.5B math 72/65, mix 46/43). Caveat: depth/heads/training differ.
+- Exact reproduction of draw 0 supports that the earlier OOD slices (draw 0, integrity check skipped) were the same slices.
+- Confidence: math>mix across draws ~97%; not template-only ~90%; retention improves with scale ~85%; child beats native small ~5%.
+- Download the new acc_*.json files (session files vanish).
