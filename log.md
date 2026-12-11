@@ -362,3 +362,10 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Exact reproduction of draw 0 supports that the earlier OOD slices (draw 0, integrity check skipped) were the same slices.
 - Confidence: math>mix across draws ~97%; not template-only ~90%; retention improves with scale ~85%; child beats native small ~5%.
 - Download the new acc_*.json files (session files vanish).
+
+
+### 2026-12-07 (multistage notebook)
+- Searched prior work: FLAP, SlimGPT, SlimLLM, NIRVANA (training-free structured pruning with calibration + compensation); 'Think Before You Prune' reports task-specific GSM8K calibration beats generic at low sparsity; SliceGPT appendix already varies width per layer. Novelty NOT established; frame as combination/ablation at equal budgets.
+- Built multistage_compression.ipynb: slice + MLP channel pruning with ridge least-squares refit + task vocabulary (byte fallback) + optional spectrum widths; resumable; fine-tuning excluded (saved weights for later).
+- Numpy-verified: exact at nothing-removed (3e-13); refit error 0.64 vs 0.84 (75%), 1.26 vs 1.65 (50%); byte fallback lossless. Param formula matches all 6 measured sizes. PyTorch untested until Cell 4 checks.
+- Predictions: S+V beats S by >10 pts at equal size (85%); refit beats plain prune held-out (85%); vocab-only within a few pts of dense (75%); S+M+V best (55%).
