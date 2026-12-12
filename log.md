@@ -378,3 +378,11 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Above earlier slice-only frontier (470M 19.1, 373M 11.2, 277M 5.5). ~65% of dense accuracy at 61% params: no native comparison yet.
 - Flag: S+V count 126 equals earlier k=640 slice-only count; verify per-question once files uploaded.
 - Next: V_only accuracy; allocation sweep k in {0.6,0.7,0.9,1.0}D at 300M. Predictions: V_only >= 33.8% (65%); best allocation intermediate (65%).
+
+
+### 2026-12-07 (paired tests + frontier, Qwen2.5-0.5B, pure-math calibration, n=660)
+- Paired: S+V - S +14.5 (+/-2.8, p=2.6e-24); S+M+V(k712) - S+V +4.8 (+/-3.1, p=0.003; confounded with width change); V_only - S+M+V(k712) +10.2 (+/-3.7, p=1.1e-7). S+V vs earlier k=640 slice-only: 126 each but only 33/33 unshared -> coincidence.
+- V_only 34.1% (225) at 383M (78% params, 93% of dense acc; vs dense 36.8% unpaired, interval ~+/-5). Allocation at 300M: k=712 (mlp .885) 23.9%, k=800 (.74) 28.2% (186), k=896 (.612) 26.2% (173); k=536/624 infeasible. k=896 wastes ~38.5M on skip matrices.
+- Predictions: V_only >= 33.8% held (34.1%); best allocation intermediate held (k=800, unpaired).
+- Missing baseline: M+V with no rotation (mlp_keep ~0.735 at 300M). Prediction: >= 28.2% (65%).
+- Not established: slicing helps; beats native small model; 1.5B behaviour. Prior work (FLAP/SlimGPT/etc.) already covers pieces; frame as equal-budget ablation.
