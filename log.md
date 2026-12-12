@@ -386,3 +386,11 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Predictions: V_only >= 33.8% held (34.1%); best allocation intermediate held (k=800, unpaired).
 - Missing baseline: M+V with no rotation (mlp_keep ~0.735 at 300M). Prediction: >= 28.2% (65%).
 - Not established: slicing helps; beats native small model; 1.5B behaviour. Prior work (FLAP/SlimGPT/etc.) already covers pieces; frame as equal-budget ablation.
+
+
+### 2026-12-07 (no-rotation baseline, Qwen2.5-0.5B, 300M budget, pure-math calibration, n=660)
+- M+V_norot (mlp_keep 0.735, task vocab, no rotation/skips): 30.3% (200), no-marker 51. Prediction (>=28.2%) held.
+- Paired vs norot: k800 -2.1 (+/-3.2, p=0.24); k896 -4.1 (+/-3.1, p=0.014); k712 -6.4 (p=0.0008); S+V -11.2; S -25.8. V_only (383M) +3.8 above norot (p=0.026), +5.9 above k800 (p=0.002).
+- Conclusion (single draw): residual slicing gives no detectable benefit at 300M; value comes from task vocabulary and MLP pruning with LS refit. Caveat: equal params, not equal compute/latency.
+- Implication: paper draft needs an equal-budget ablation section; no method novelty claim (known components). 
+- Next: norot with frac=0.33 calibration; draw-1 replicates for norot and k800. Predictions: generic-calibration norot >3 pts lower (65%); draw-1 norot within 3 pts of 30.3 (70%).
