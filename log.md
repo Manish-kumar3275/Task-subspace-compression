@@ -394,3 +394,11 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Conclusion (single draw): residual slicing gives no detectable benefit at 300M; value comes from task vocabulary and MLP pruning with LS refit. Caveat: equal params, not equal compute/latency.
 - Implication: paper draft needs an equal-budget ablation section; no method novelty claim (known components). 
 - Next: norot with frac=0.33 calibration; draw-1 replicates for norot and k800. Predictions: generic-calibration norot >3 pts lower (65%); draw-1 norot within 3 pts of 30.3 (70%).
+
+
+### 2026-12-07 (replicates, Qwen2.5-0.5B, 300M budget, n=660)
+- norot (M+V, no rotation) draw 0 30.3% (200), draw 1 32.0% (211): diff -1.7 (p=0.3). k800 draw 0 28.2% (186), draw 1 24.4% (161): diff -3.8 (p=0.014). Draw 1: norot - k800 = +7.6 (+/-3.4, p=2.5e-5); draw 0 +2.1 (p=0.24); pooled +4.8 (+/-2.6, question sampling only). Means 31.1% vs 26.3%.
+- norot with 0.33-math calibration: 27.3% (180) vs 30.3%: -3.0 (+/-3.3, p=0.085): inconclusive. Task calibration matters less for the MLP step than for slicing (hypothesis: slicing damage makes calibration critical; untested).
+- Predictions: draw-1 within 3 pts held (+1.7); generic-calibration >3 lower: borderline/inconclusive.
+- Built multistage_compression_v2.ipynb (norot recipe built in; default 1.5B, budgets 1000M/700M, DRAWS [0], SLICE_CHECK on). 1.5B plan: norot mlp_keep 0.694/0.435; sliced k=1376 mlp_keep 0.692/0.403; V_only ~1354M untied.
+- Predictions (1.5B): norot(1000M) >= V_only-3 pts (60%); norot beats slice at 700M (65%); V_only within 5 pts of dense (75%).
