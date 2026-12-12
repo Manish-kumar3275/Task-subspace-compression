@@ -369,3 +369,12 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Built multistage_compression.ipynb: slice + MLP channel pruning with ridge least-squares refit + task vocabulary (byte fallback) + optional spectrum widths; resumable; fine-tuning excluded (saved weights for later).
 - Numpy-verified: exact at nothing-removed (3e-13); refit error 0.64 vs 0.84 (75%), 1.26 vs 1.65 (50%); byte fallback lossless. Param formula matches all 6 measured sizes. PyTorch untested until Cell 4 checks.
 - Predictions: S+V beats S by >10 pts at equal size (85%); refit beats plain prune held-out (85%); vocab-only within a few pts of dense (75%); S+M+V best (55%).
+
+
+### 2026-12-07 (multistage notebook, Qwen2.5-0.5B, 300M budget, pure-math calibration, n=660)
+- Checks: gen identical to HF 6/6 (dense, full-width compress); dense+task vocab 4/6 (below 5/6 bar; OOV 5/1279); held-out loss dense 0.662 | MLP50% refit 1.447 | no refit 2.134.
+- Task vocabulary 14087 tokens (9.3%). Dense 494M 36.8% (243). S_300M (k=408, 295M) 4.5% (30). S+V_300M (k=648, 297M) 19.1% (126). S+M+V_300M (k=712, mlp_keep 0.885, 300M) 23.9% (158). S+M infeasible.
+- Vocabulary drives most gain (+14.6 pts); MLP step +4.8 pts unpaired (+/-4.4), confounded with width change. S is a weak baseline; use S+V as slice-only baseline.
+- Above earlier slice-only frontier (470M 19.1, 373M 11.2, 277M 5.5). ~65% of dense accuracy at 61% params: no native comparison yet.
+- Flag: S+V count 126 equals earlier k=640 slice-only count; verify per-question once files uploaded.
+- Next: V_only accuracy; allocation sweep k in {0.6,0.7,0.9,1.0}D at 300M. Predictions: V_only >= 33.8% (65%); best allocation intermediate (65%).
