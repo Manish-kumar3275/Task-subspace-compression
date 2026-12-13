@@ -409,3 +409,12 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Predictions: V_only within 5 of dense held; norot beats slice at 700M held; norot(1000M) within 3 of V_only failed (-8.9; V_only 35% bigger, badly specified).
 - Conclusion: at equal params, no benefit from residual slicing at 0.5B (2 draws) or 1.5B (1 draw); vocabulary restriction + MLP pruning is the efficient path. Single draw at 1.5B.
 - Next: equal-size test vs native 0.5B (494M tied, 36.8%): derive from 1.5B at 516M untied (494M tied-eq, mlp_keep 0.276) and 630M (0.374). Predictions: 516M beats 36.8% (60%); 630M beats by >=5 pts (75%). Tied-equivalence assumes un-folding final norm scale; not verified.
+
+
+### 2026-12-08 (equal-size test vs native 0.5B, 1.5B-derived, norot, pure-math calibration, draw 0, n=660)
+- M+V 630M (mlp_keep 0.374): 43.8% (289), no-marker 25. M+V 516M (0.276): 31.5% (208), no-marker 39. Native 0.5B 494M tied: 36.8% (243).
+- vs native (unpaired): 630M +7.0 (+/-5.3); 516M (494M tied-equivalent) -5.3 (+/-5.1, borderline). Within derived: 630M vs 700M -5.0 (p=0.005); 630M vs 516M +12.3 (+/-3.6, p=3e-11).
+- Predictions: 516M beats native FAILED; 630M beats by >=5 HELD. Log-linear extrapolation over-optimistic (46/41.5 predicted; 43.8/31.5 actual).
+- Rough break-even ~570M (~10% above native size). Best frontier: 0.5B-derived up to ~500M (V_only 383M 34.1%; norot 300M 30.3/32.0), 1.5B-derived above ~570M. 1.5B cannot reach 300M with no rotation (needs >=313M at mlp_keep 0.1).
+- Not supported: extracted model beats native at equal size (single draw). Next: second draw for 630M/516M; then fine-tuning batch with identical recipe for derived 516M and native 0.5B (LoRA), preregistered.
+- Tied-equivalence assumes un-folding the final norm scale is exact; not verified.
