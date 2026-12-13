@@ -402,3 +402,10 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Predictions: draw-1 within 3 pts held (+1.7); generic-calibration >3 lower: borderline/inconclusive.
 - Built multistage_compression_v2.ipynb (norot recipe built in; default 1.5B, budgets 1000M/700M, DRAWS [0], SLICE_CHECK on). 1.5B plan: norot mlp_keep 0.694/0.435; sliced k=1376 mlp_keep 0.692/0.403; V_only ~1354M untied.
 - Predictions (1.5B): norot(1000M) >= V_only-3 pts (60%); norot beats slice at 700M (65%); V_only within 5 pts of dense (75%).
+
+
+### 2026-12-08 (Qwen2.5-1.5B, pure-math calibration, draw 0, task vocab, n=660)
+- Dense 68.5% (452). V_only 1354M 66.2% (437): -2.3 (+/-2.2, p=0.053). M+V norot 1000M 57.3% (378); S+M+V k=1376 1000M 57.0% (376): +0.3 (p=0.93). M+V norot 700M 48.8% (322); S+M+V 700M 42.9% (283): +5.9 (+/-3.5, p=0.0015). V_only vs earlier slice-only k=1096 (1335M, 49.2%): +17.0 (p=2e-15). M+V 1000M vs 700M: +8.5.
+- Predictions: V_only within 5 of dense held; norot beats slice at 700M held; norot(1000M) within 3 of V_only failed (-8.9; V_only 35% bigger, badly specified).
+- Conclusion: at equal params, no benefit from residual slicing at 0.5B (2 draws) or 1.5B (1 draw); vocabulary restriction + MLP pruning is the efficient path. Single draw at 1.5B.
+- Next: equal-size test vs native 0.5B (494M tied, 36.8%): derive from 1.5B at 516M untied (494M tied-eq, mlp_keep 0.276) and 630M (0.374). Predictions: 516M beats 36.8% (60%); 630M beats by >=5 pts (75%). Tied-equivalence assumes un-folding final norm scale; not verified.
