@@ -418,3 +418,10 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Rough break-even ~570M (~10% above native size). Best frontier: 0.5B-derived up to ~500M (V_only 383M 34.1%; norot 300M 30.3/32.0), 1.5B-derived above ~570M. 1.5B cannot reach 300M with no rotation (needs >=313M at mlp_keep 0.1).
 - Not supported: extracted model beats native at equal size (single draw). Next: second draw for 630M/516M; then fine-tuning batch with identical recipe for derived 516M and native 0.5B (LoRA), preregistered.
 - Tied-equivalence assumes un-folding the final norm scale is exact; not verified.
+
+
+### 2026-12-08 (replicate + fine-tuning notebook)
+- Replicate draw (1.5B-derived, norot, n=660): 630M 43.8 / 43.2 (p=0.78 between draws); 516M 31.5 / 29.5 (p=0.24). Mean vs native 0.5B (36.8): 630M +6.7 (+/-5.3), 516M -6.3 (+/-5.1). Equal-size loss at 494M tied-eq now outside noise (unpaired).
+- Built finetune_comparison.ipynb: LoRA r=32 on q,k,v,o,gate,up,down; 2 epochs GSM8K train, answer-token loss + EOS, batch 16, LR 2e-4 cosine; identical recipe for native 0.5B (494M tied), 0.5B task-vocab (383M), and 1.5B-derived 516/630/700/1000M. Eval unchanged (first 660 test, 4-shot, same scorer). Resumable; smoke tests A-D before long run.
+- Preregistered rule: derived beats FT native if >= +3 pts with p<0.01; tie within 3; loss if <= -3 with p<0.01. Predictions: all models improve (95%); derived gain more (70%); 516M within +/-3 of FT native (45%); 630M beats FT native by >=3 (55%).
+- Untested: training code (no PyTorch here); fp16 stability; speed. One seed/draw per model.
