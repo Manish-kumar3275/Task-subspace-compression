@@ -425,3 +425,11 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Built finetune_comparison.ipynb: LoRA r=32 on q,k,v,o,gate,up,down; 2 epochs GSM8K train, answer-token loss + EOS, batch 16, LR 2e-4 cosine; identical recipe for native 0.5B (494M tied), 0.5B task-vocab (383M), and 1.5B-derived 516/630/700/1000M. Eval unchanged (first 660 test, 4-shot, same scorer). Resumable; smoke tests A-D before long run.
 - Preregistered rule: derived beats FT native if >= +3 pts with p<0.01; tie within 3; loss if <= -3 with p<0.01. Predictions: all models improve (95%); derived gain more (70%); 516M within +/-3 of FT native (45%); 630M beats FT native by >=3 (55%).
 - Untested: training code (no PyTorch here); fp16 stability; speed. One seed/draw per model.
+
+
+### 2026-12-09 (LoRA fine-tuning, identical recipe; n=660; one seed)
+- After FT (before->after): native_0.5B 494M 36.8->36.7 (242); V_only_0.5B 371M tied-eq 34.1->32.3 (213); M+V_516M 495M 31.5->40.6 (268); M+V_630M 608M 43.8->48.8 (322); M+V_700M 679M 48.8->50.8 (335); M+V_1000M 978M 57.3->55.0 (363). Val loss fell ~0.2-0.3 nats for all.
+- Paired vs FT native: V_only -4.4 (p=0.013); 516M +3.9 (+/-4.0, p=0.065); 630M +12.1 (p=2e-8); 700M +14.1 (p=3e-10); 1000M +18.3 (p=2e-18). Paired FT effect: 516M +9.1 (p=4e-6), 630M +5.0 (p=0.015), 700M +2.0 ns, 1000M -2.3 ns, V_only -1.8 ns.
+- Rule: 516M inconclusive (leans win); 630/700/1000 win. Predictions: all improve FAILED; derived gain more held for 516/630; 516M within +/-3 not met numerically; 630M >=+3 held.
+- Interpretation (hypothesis): FT repairs compression damage, adds little to intact models; no-answer-line counts fell sharply (native 23->7, 1000M 31->3). Loss is a poor proxy for accuracy (3rd time).
+- Open: seed noise; native's FT change unpaired; tied-equivalence unverified. Next: seed-1 repeat of native_0.5B and M+V_516M (SEED=1, TAG="_seed1", BUDGETS=[516e6]); then distillation from the 1.5B parent for both.
