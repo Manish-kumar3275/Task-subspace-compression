@@ -440,3 +440,12 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Built distillation_comparison.ipynb: dense 1.5B teacher caches top-64 next-token probs on GSM8K train solutions once; students (derived 516M/630M from the 1.5B, native 0.5B) trained with identical LoRA recipe, KD_ALPHA=1, evaluation unchanged. One session: 1.5B first, then 0.5B. Untested (no PyTorch here); smoke tests E,F,A,G,D.
 - Preregistered: primary derived 516M vs native, both distilled, 2 seeds: WIN if mean >= +3 and both seeds positive; LOSS if <= -3 and both negative; else TIE. Predictions: distilled native > label-FT mean 34.9 (55%); distilled derived 516M >= 40.6 (55%); primary WIN (50%).
 - Caveats: KD on human text only; top-K sparse targets; untuned recipe; tied-equivalence unverified.
+
+
+### 2026-12-09 (distillation from dense 1.5B teacher; top-64, KD_ALPHA=1, LoRA, n=660)
+- Distilled (seed0/seed1): native_0.5B 41.4 (273) / 41.5 (274); derived 516M 44.8 (296) / 44.1 (291); derived 630M 53.3 (352) seed0 only. Label FT: native 36.7/33.2, 516M 40.6, 630M 48.8. Before: 36.8, 31.5, 43.8.
+- Primary derived516 - native: seed0 +3.5 (+/-4.0, p=0.10); seed1 +2.6 (+/-3.8, p=0.22); mean +3.05; pooled +3.03 (+/-3.2). Rule WIN by the letter (margin 0.05); not significant. 630M vs native +12.0 (p=1.2e-8, one seed).
+- KD vs label FT (paired): native s0 +4.7 (p=0.013), s1 +8.3 (p=2e-5); 516M +4.2 (p=0.03); 630M +4.5 (p=0.02). KD vs before: 516M +13.3, 630M +9.5. Seed-to-seed: native -0.2, 516M +0.8 (label FT swing was 3.5).
+- Predictions all held (primary marginally). Derived edge not larger under KD (+3.0 vs +3.9..+5.7 label FT). Derived starts 5.3 below native before training -> hunch 'less training time' NOT supported (not directly measured).
+- No-answer-line counts higher under KD (native 18-19, derived 32-33 vs 7, 10 under label FT): possible format loss; KD_ALPHA=0.5 untested.
+- Next: update paper to v0.2; optional: mixed loss for primary pair; learning-curve test.
