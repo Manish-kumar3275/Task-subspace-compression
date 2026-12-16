@@ -433,3 +433,10 @@ Question: A train 100 m long running at 72 kmph crosses a platform in
 - Rule: 516M inconclusive (leans win); 630/700/1000 win. Predictions: all improve FAILED; derived gain more held for 516/630; 516M within +/-3 not met numerically; 630M >=+3 held.
 - Interpretation (hypothesis): FT repairs compression damage, adds little to intact models; no-answer-line counts fell sharply (native 23->7, 1000M 31->3). Loss is a poor proxy for accuracy (3rd time).
 - Open: seed noise; native's FT change unpaired; tied-equivalence unverified. Next: seed-1 repeat of native_0.5B and M+V_516M (SEED=1, TAG="_seed1", BUDGETS=[516e6]); then distillation from the 1.5B parent for both.
+
+
+### 2026-12-09 (seed 1 native + distillation notebook)
+- Native 0.5B label fine-tuning seed 1: 33.2% (219) vs seed 0 36.7% (242): +3.5 (+/-3.3, p=0.049) between seeds -> seed noise ~3.5 pts. Native FT mean 34.9 vs pre-FT 36.8. Derived 516M (seed 0, 40.6) minus native 2-seed mean: +5.7 (+/-3.6). Derived seed 1 not run.
+- Built distillation_comparison.ipynb: dense 1.5B teacher caches top-64 next-token probs on GSM8K train solutions once; students (derived 516M/630M from the 1.5B, native 0.5B) trained with identical LoRA recipe, KD_ALPHA=1, evaluation unchanged. One session: 1.5B first, then 0.5B. Untested (no PyTorch here); smoke tests E,F,A,G,D.
+- Preregistered: primary derived 516M vs native, both distilled, 2 seeds: WIN if mean >= +3 and both seeds positive; LOSS if <= -3 and both negative; else TIE. Predictions: distilled native > label-FT mean 34.9 (55%); distilled derived 516M >= 40.6 (55%); primary WIN (50%).
+- Caveats: KD on human text only; top-K sparse targets; untuned recipe; tied-equivalence unverified.
