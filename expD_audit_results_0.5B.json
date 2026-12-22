@@ -1,0 +1,168 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B",
+  "table8_init_and_digit_audit": {
+    "dense": {
+      "num": 0.3205,
+      "wiki": 2.8496
+    },
+    "taskspec_late_r8_digits": {
+      "mean": 0.0238,
+      "last": 0.0255
+    },
+    "runs": [
+      {
+        "window": "late",
+        "r": 8,
+        "init": "taskspec",
+        "seed": 0,
+        "rv_task": 0.02995,
+        "d_num": 8.1502,
+        "d_wiki": 0.0073,
+        "ov_ts8": 0.7095,
+        "ov_t71": 0.9216,
+        "ov_digits_mean": 0.03,
+        "ov_digits_last": 0.0542,
+        "f24_only_d_num": 0.0832,
+        "f16_23_only_d_num": 3.7294
+      },
+      {
+        "window": "late",
+        "r": 8,
+        "init": "random",
+        "seed": 0,
+        "rv_task": 0.00592,
+        "d_num": 18.2787,
+        "d_wiki": 0.1218,
+        "ov_ts8": 0.0329,
+        "ov_t71": 0.7281,
+        "ov_digits_mean": 0.0338,
+        "ov_digits_last": 0.0849,
+        "f24_only_d_num": 0.1474,
+        "f16_23_only_d_num": 5.0681
+      },
+      {
+        "window": "late",
+        "r": 8,
+        "init": "random",
+        "seed": 1,
+        "rv_task": 0.00596,
+        "d_num": 10.4264,
+        "d_wiki": 0.0197,
+        "ov_ts8": 0.0327,
+        "ov_t71": 0.7302,
+        "ov_digits_mean": 0.0291,
+        "ov_digits_last": 0.081,
+        "f24_only_d_num": 0.1914,
+        "f16_23_only_d_num": 2.2717
+      },
+      {
+        "window": "late",
+        "r": 8,
+        "init": "random",
+        "seed": 2,
+        "rv_task": 0.00523,
+        "d_num": 12.5176,
+        "d_wiki": 0.1199,
+        "ov_ts8": 0.0234,
+        "ov_t71": 0.7177,
+        "ov_digits_mean": 0.0256,
+        "ov_digits_last": 0.0786,
+        "f24_only_d_num": 0.1582,
+        "f16_23_only_d_num": 4.7624
+      },
+      {
+        "window": "late",
+        "r": 2,
+        "init": "taskspec",
+        "seed": 0,
+        "rv_task": 0.00933,
+        "d_num": 6.7987,
+        "d_wiki": 0.0719,
+        "ov_ts8": 0.7054,
+        "ov_t71": 0.929,
+        "ov_digits_mean": 0.0466,
+        "ov_digits_last": 0.1112,
+        "f24_only_d_num": 0.0596,
+        "f16_23_only_d_num": 4.6131
+      },
+      {
+        "window": "late",
+        "r": 2,
+        "init": "random",
+        "seed": 0,
+        "rv_task": 0.00162,
+        "d_num": 6.8808,
+        "d_wiki": 0.0692,
+        "ov_ts8": 0.0364,
+        "ov_t71": 0.742,
+        "ov_digits_mean": 0.0538,
+        "ov_digits_last": 0.1608,
+        "f24_only_d_num": 0.0803,
+        "f16_23_only_d_num": 1.2278
+      },
+      {
+        "window": "mid",
+        "r": 8,
+        "init": "taskspec",
+        "seed": 0,
+        "rv_task": 0.04564,
+        "d_num": 10.7343,
+        "d_wiki": 0.0099,
+        "ov_ts8": 0.7778,
+        "ov_t71": 0.9416,
+        "ov_digits_mean": 0.0107,
+        "ov_digits_last": null
+      }
+    ]
+  },
+  "table9_unrelated_target_adversarial_controls": {
+    "dense": {
+      "num": 0.3209,
+      "nonnum": 1.3778,
+      "rand10": 1.5697,
+      "wiki": 2.8496
+    },
+    "controls": [
+      {
+        "target": "CTRL_NONNUM_ANS",
+        "init": "taskspec",
+        "rv_task": 0.03154,
+        "ov_ts8": 0.7528,
+        "d_nonnum": 7.7285,
+        "d_num": 0.4274,
+        "d_rand10": 2.8446,
+        "d_wiki": -0.0026
+      },
+      {
+        "target": "CTRL_NONNUM_ANS",
+        "init": "random",
+        "rv_task": 0.00539,
+        "ov_ts8": 0.0238,
+        "d_nonnum": 5.7682,
+        "d_num": 0.1673,
+        "d_rand10": 1.8999,
+        "d_wiki": 0.0446
+      },
+      {
+        "target": "CTRL_RAND10_GSM",
+        "init": "taskspec",
+        "rv_task": 0.03348,
+        "ov_ts8": 0.7957,
+        "d_nonnum": 7.3909,
+        "d_num": 6.3336,
+        "d_rand10": 7.8403,
+        "d_wiki": 0.0667
+      },
+      {
+        "target": "CTRL_RAND10_GSM",
+        "init": "random",
+        "rv_task": 0.00553,
+        "ov_ts8": 0.0256,
+        "d_nonnum": 1.958,
+        "d_num": 0.4958,
+        "d_rand10": 13.2832,
+        "d_wiki": 0.0646
+      }
+    ]
+  }
+}
